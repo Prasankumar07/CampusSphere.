@@ -1,2 +1,128 @@
-# CampusSphere.
-CampusSphere – A modern student productivity and collaboration platform built with React, JavaScript, Node.js, Express.js, and MongoDB Atlas. Designed to connect students, manage academic tasks, share study resources, collaborate in study groups, and explore campus opportunities through an interactive, modern interface.
+# CampusSphere
+
+CampusSphere is a TypeScript full-stack student productivity and collaboration mini-project built with React, Express, and MongoDB.
+
+## Completed phases
+
+### Phase 1 — Foundation and visual experience
+
+- Responsive React + Vite frontend with Tailwind CSS
+- TypeScript source and strict type-checking for the frontend and backend
+- Animated landing page and interactive Three.js campus hero
+- Dark/light theme, mobile navigation, and reduced-motion support
+- Express and Socket.IO server foundation
+
+### Phase 2 — Backend and authentication
+
+- MongoDB connection through Mongoose
+- Student registration and login with bcrypt password hashing
+- JWT authentication in HTTP-only cookies
+- Protected current-user and student profile endpoints
+- Profile editing and sign-out
+- Student avatar choices and editable dashboard customization
+- Student portrait assets are served locally from the frontend and are not stored in MongoDB
+- Dashboard title, cover image, accent color and visible widget preferences
+- Personal task tracking with date-and-time deadlines, priorities, submission status, and 24-hour/at-deadline reminders while the student workspace is open
+- Optional browser notifications for submission reminders; in-app alerts work without notification permission
+- Shared campus events board with event details and organizer attribution
+- Separate protected student workspace at `/workspace`, linked from the signed-in home page
+- Authentication rate limiting, Helmet, and credentialed CORS
+
+## Project structure
+
+```text
+CampusSphere/
+├── frontend/
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       ├── services/
+│       ├── three/
+│       ├── App.tsx
+│       └── main.tsx
+├── backend/
+│   └── src/
+│       ├── controllers/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       ├── types/
+│       └── server.ts
+├── README.md
+└── .gitignore
+```
+
+## Setup
+
+Create local environment files from the examples:
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+Copy-Item frontend\.env.example frontend\.env
+```
+
+Set `MONGODB_URI` to your MongoDB Atlas connection string and replace `JWT_SECRET` with a random secret of at least 32 characters in `backend\.env`. Never commit `.env` files. For Atlas, ensure the database user and network access rules are configured.
+
+Install dependencies and run the backend:
+
+```powershell
+cd backend
+npm install
+npm run dev
+```
+
+Run the frontend in a second terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+- Frontend: http://localhost:5173
+- API health: http://localhost:5000/api/health
+
+## Deployment
+
+The repository includes a Render Blueprint for the API (`render.yaml`) and a Vercel SPA rewrite configuration (`frontend/vercel.json`).
+
+1. Import the repository in Render as a Blueprint. Set `MONGODB_URI` to the production MongoDB connection string and `FRONTEND_URL` to the deployed Vercel origin. Render generates `JWT_SECRET`.
+2. Import the repository in Vercel with `frontend` as the project root and set `VITE_API_URL` to the deployed Render API origin, without a trailing slash.
+3. After the Vercel deployment has a URL, confirm the same origin is set in the Render `FRONTEND_URL` environment variable, then redeploy the API.
+4. Verify the API at `<render-origin>/api/health`, then test registration, login, workspace tasks, and events from the deployed frontend.
+
+Keep production secrets in the hosting providers' environment-variable settings; never commit them. For the practical submission, add the final frontend and API URLs and screenshots captured from the working deployed app.
+
+## Type checking and production builds
+
+Run the TypeScript checks and production builds from each package directory:
+
+```powershell
+cd frontend
+npm run typecheck
+npm run build
+
+cd ..\backend
+npm run check
+npm run build
+npm start
+```
+
+## Authentication API
+
+- `POST /api/auth/register` — create a student account
+- `POST /api/auth/login` — authenticate and set the HTTP-only session cookie
+- `POST /api/auth/logout` — clear the session cookie
+- `GET /api/auth/me` — return the authenticated user's profile
+- `PATCH /api/auth/profile` — update the authenticated user's profile
+- `GET /api/tasks` — list the signed-in student's tasks
+- `POST /api/tasks` — create a task
+- `PATCH /api/tasks/:id` — mark a task open or submitted
+- `DELETE /api/tasks/:id` — delete one of the signed-in student's tasks
+- `GET /api/events` — list upcoming campus events
+- `POST /api/events` — post a campus event
+- `DELETE /api/events/:id` — delete an event posted by the signed-in student
+
+The public registration endpoint always creates a student; it does not accept a role from the client. Admin account provisioning is reserved for a later phase.
