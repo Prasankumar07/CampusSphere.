@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ArrowLeft, Check, LogOut, Save } from 'lucide-react'
 import BrandMark from '../components/BrandMark'
 import useAuth from '../context/useAuth'
@@ -66,8 +66,6 @@ export default function StudentProfile() {
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
-  const navigate = useNavigate()
-
   if (!user) return null
 
   function updateField(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
@@ -99,8 +97,8 @@ export default function StudentProfile() {
     try {
       await api.post('/api/auth/logout')
       clearServiceError()
-      navigate('/', { replace: true })
       setUser(null)
+      window.location.replace('/')
     } catch (requestError) {
       setError(apiErrorMessage(requestError, 'Could not sign out. Please try again.'))
       setSigningOut(false)
