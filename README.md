@@ -82,7 +82,7 @@ npm run dev
 ```
 
 - Frontend: http://localhost:5173
-- API health: http://localhost:5000/api/health
+- API health: http://localhost:5000/api/health (also available at `/healthz`)
 
 ## Deployment
 
@@ -91,7 +91,7 @@ The repository includes a Render Blueprint for the API (`render.yaml`) and a Ver
 1. Import the repository in Render as a Blueprint. Set `MONGODB_URI` to the production MongoDB connection string and `FRONTEND_URL` to the deployed Vercel origin. Render generates `JWT_SECRET`.
 2. Import the repository in Vercel with `frontend` as the project root and set `VITE_API_URL` to the deployed Render API origin, without a trailing slash.
 3. After the Vercel deployment has a URL, confirm the same origin is set in the Render `FRONTEND_URL` environment variable, then redeploy the API.
-4. Verify the API at `<render-origin>/api/health`, then test registration, login, workspace tasks, and events from the deployed frontend.
+4. Verify the API at `<render-origin>/api/health` or `<render-origin>/healthz`, then test registration, login, workspace tasks, and events from the deployed frontend.
 
 Keep production secrets in the hosting providers' environment-variable settings; never commit them. For the practical submission, add the final frontend and API URLs and screenshots captured from the working deployed app.
 

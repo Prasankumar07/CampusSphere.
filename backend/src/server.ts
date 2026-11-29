@@ -59,7 +59,7 @@ app.use(rateLimit({
   legacyHeaders: false,
 }))
 
-app.get('/api/health', (_request, response) => {
+app.get(['/api/health', '/healthz'], (_request, response) => {
   response.json({
     status: mongoose.connection.readyState === 1 ? 'ok' : 'unavailable',
     database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
