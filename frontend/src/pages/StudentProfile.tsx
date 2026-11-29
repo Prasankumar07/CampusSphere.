@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Check, LogOut, Save } from 'lucide-react'
 import BrandMark from '../components/BrandMark'
 import useAuth from '../context/useAuth'
@@ -33,7 +33,6 @@ interface ProfileForm {
   semester: string
   bio: string
   avatarPreset: string
-  coverImageUrl: string
   dashboardTitle: string
   accentColor: AccentColor
   showUpcomingTasks: boolean
@@ -49,6 +48,7 @@ function StudentAvatar({ preset = 'student-01', size = 68 }: StudentAvatarProps)
 
 export default function StudentProfile() {
   const { user, setUser, clearServiceError } = useAuth()
+  const navigate = useNavigate()
   const [form, setForm] = useState<ProfileForm>({
     name: user?.name || '',
     university: user?.university || '',
@@ -56,13 +56,11 @@ export default function StudentProfile() {
     semester: user?.semester || '',
     bio: user?.bio || '',
     avatarPreset: avatarPresets.some(([id]) => id === user?.avatarPreset) ? user?.avatarPreset || '' : avatarPresets[0][0],
-    coverImageUrl: user?.coverImageUrl || '',
     dashboardTitle: user?.dashboardTitle || 'My Student Dashboard',
     accentColor: user?.accentColor || 'violet',
     showUpcomingTasks: user?.showUpcomingTasks !== false,
     showCampusEvents: user?.showCampusEvents !== false,
   })
-  const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
@@ -78,13 +76,12 @@ export default function StudentProfile() {
 
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setMessage('')
     setError('')
     setSaving(true)
     try {
       const { data } = await api.patch<AuthResponse>('/api/auth/profile', form)
       setUser(data.user)
-      setMessage('Profile saved successfully.')
+      navigate('/', { replace: true })
     } catch (requestError) {
       setError(apiErrorMessage(requestError, 'Could not save your profile. Please try again.'))
     } finally {
@@ -121,9 +118,8 @@ export default function StudentProfile() {
         </div>
         <form className="profile-form" onSubmit={saveProfile}>
           {error && <div className="form-alert" role="alert">{error}</div>}
-          {message && <div className="form-success" role="status">{message}</div>}
           <div className={`dashboard-preview accent-${form.accentColor}`}>
-            {form.coverImageUrl && <img className="dashboard-cover" src={form.coverImageUrl} alt="" />}
+            {user.coverImageUrl && <img className="dashboard-cover" src={user.coverImageUrl} alt="" />}
             <div className="dashboard-preview-overlay">
               <div className="dashboard-preview-avatar"><StudentAvatar preset={form.avatarPreset} size={48} /></div>
               <div>
@@ -171,7 +167,6 @@ export default function StudentProfile() {
               ))}
             </fieldset>
             <label className="full-field">Dashboard title<input name="dashboardTitle" value={form.dashboardTitle} onChange={updateField} required minLength={2} maxLength={80} /></label>
-            <label className="full-field">Cover image URL<input name="coverImageUrl" type="url" value={form.coverImageUrl} onChange={updateField} maxLength={2048} placeholder="https://…" /></label>
             <fieldset className="full-field accent-options">
               <legend>Accent color</legend>
               {[
