@@ -98,9 +98,9 @@ export default function StudentProfile() {
     setSigningOut(true)
     try {
       await api.post('/api/auth/logout')
-      setUser(null)
       clearServiceError()
       navigate('/', { replace: true })
+      setUser(null)
     } catch (requestError) {
       setError(apiErrorMessage(requestError, 'Could not sign out. Please try again.'))
       setSigningOut(false)
