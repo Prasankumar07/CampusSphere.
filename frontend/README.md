@@ -1,6 +1,6 @@
 # CampusSphere frontend
 
-The React + TypeScript frontend uses Vite and connects to the Express API.
+The React frontend uses JavaScript, Vite, and connects to the Express API.
 
 ## Local development
 
@@ -14,7 +14,6 @@ npm run dev
 ## Validation and production build
 
 ```powershell
-npm run typecheck
 npm run lint
 npm run build
 ```

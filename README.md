@@ -1,13 +1,13 @@
 # CampusSphere
 
-CampusSphere is a TypeScript full-stack student productivity mini-project built with React, Express, and MongoDB for task tracking and campus event sharing.
+CampusSphere is a JavaScript full-stack student productivity mini-project built with React, Express, and MongoDB for task tracking and campus event sharing.
 
 ## Completed phases
 
 ### Phase 1 — Foundation and visual experience
 
 - Responsive React + Vite frontend with Tailwind CSS
-- TypeScript source and strict type-checking for the frontend and backend
+- JavaScript source across the frontend and backend
 - Animated landing page and interactive Three.js campus hero
 - Dark/light theme, mobile navigation, and reduced-motion support
 - Express and Socket.IO server foundation
@@ -40,16 +40,15 @@ CampusSphere/
 │       ├── pages/
 │       ├── services/
 │       ├── three/
-│       ├── App.tsx
-│       └── main.tsx
+│       ├── App.jsx
+│       └── main.jsx
 ├── backend/
 │   └── src/
 │       ├── controllers/
 │       ├── middleware/
 │       ├── models/
 │       ├── routes/
-│       ├── types/
-│       └── server.ts
+│       └── server.js
 ├── README.md
 └── .gitignore
 ```
@@ -95,18 +94,17 @@ The repository includes a Render Blueprint for the API (`render.yaml`) and a Ver
 
 Keep production secrets in the hosting providers' environment-variable settings; never commit them. For the practical submission, add the final frontend and API URLs and screenshots captured from the working deployed app.
 
-## Type checking and production builds
+## Linting and production builds
 
-Run the TypeScript checks and production builds from each package directory:
+Run the frontend lint and production build, then syntax-check and start the backend from each package directory:
 
 ```powershell
 cd frontend
-npm run typecheck
+npm run lint
 npm run build
 
 cd ..\backend
 npm run check
-npm run build
 npm start
 ```
 
