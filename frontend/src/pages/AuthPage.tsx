@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Check, Sparkles, Users } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bell, CalendarDays, ClipboardList } from 'lucide-react'
 import BrandMark from '../components/BrandMark'
 import useAuth from '../context/useAuth'
 import api from '../services/api'
@@ -59,21 +59,21 @@ export default function AuthPage({ mode }: AuthPageProps) {
       </header>
       <div className="auth-layout">
         <aside className="auth-showcase">
-          <span className="auth-showcase-kicker"><span /> {isRegister ? 'Campus life, connected' : 'Welcome back to your circle'}</span>
+          <span className="auth-showcase-kicker"><span /> {isRegister ? 'Tasks and events in one place' : 'Welcome back to your workspace'}</span>
           <h2>{isRegister ? <>Make room for <span>what’s next.</span></> : <>Pick up right where <span>you left off.</span></>}</h2>
           <p>{isRegister
-            ? 'Bring your coursework, study circles and campus opportunities into one focused space.'
-            : 'Your coursework, study circles and campus updates are ready when you are.'}</p>
+            ? 'Organize assignment deadlines, track submissions and keep up with campus events.'
+            : 'Your tasks, deadline reminders and campus events are ready when you are.'}</p>
           <ul className="auth-highlights">
-            <li><span className="auth-highlight-icon"><Check size={17} /></span><span>Stay on top of assignments</span></li>
-            <li><span className="auth-highlight-icon"><Users size={17} /></span><span>Find your study circle</span></li>
-            <li><span className="auth-highlight-icon"><Sparkles size={17} /></span><span>Discover what’s happening on campus</span></li>
+            <li><span className="auth-highlight-icon"><ClipboardList size={17} /></span><span>Track assignments and submissions</span></li>
+            <li><span className="auth-highlight-icon"><Bell size={17} /></span><span>Get deadline reminders</span></li>
+            <li><span className="auth-highlight-icon"><CalendarDays size={17} /></span><span>Post and browse campus events</span></li>
           </ul>
         </aside>
         <section className="auth-card">
           <span className="auth-kicker">{isRegister ? 'YOUR CAMPUS STARTS HERE' : 'WELCOME BACK'}</span>
           <h1>{isRegister ? 'Create your account' : 'Sign in to CampusSphere'}</h1>
-          <p className="auth-intro">{isRegister ? 'Set up your student account and bring your campus life together.' : 'Pick up right where your campus community is.'}</p>
+          <p className="auth-intro">{isRegister ? 'Create your account to plan deadlines and share campus events.' : 'Sign in to manage your tasks and campus events.'}</p>
           {(error || serviceError) && <div className="form-alert" role="alert">{error || serviceError}</div>}
           <form onSubmit={submit}>
             {isRegister && (

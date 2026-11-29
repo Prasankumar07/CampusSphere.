@@ -7,12 +7,13 @@ import {
   CalendarDays,
   CheckCircle2,
   ChevronRight,
-  Layers3,
+  ClipboardList,
+  Clock3,
+  MapPin,
   Menu,
   Moon,
-  Search,
   Sun,
-  Users,
+  UserRound,
   X,
   Zap,
 } from 'lucide-react'
@@ -31,24 +32,24 @@ type Theme = 'dark' | 'light'
 
 const features: { icon: LucideIcon; title: string; text: string }[] = [
   {
-    icon: CheckCircle2,
-    title: 'Assignment control',
-    text: 'Plan priorities, deadlines and progress in one focused workspace.',
+    icon: ClipboardList,
+    title: 'Task tracking',
+    text: 'Organize assignments with priorities, deadlines and submission status.',
   },
   {
-    icon: Layers3,
-    title: 'Shared resources',
-    text: 'Find, organize and share quality study materials with your peers.',
-  },
-  {
-    icon: Users,
-    title: 'Study circles',
-    text: 'Create communities and collaborate through real-time conversations.',
+    icon: Bell,
+    title: 'Deadline reminders',
+    text: 'Get reminders 24 hours before a deadline and again when it is due.',
   },
   {
     icon: CalendarDays,
-    title: 'Campus opportunities',
-    text: 'Discover events, hackathons, workshops and career openings.',
+    title: 'Campus events',
+    text: 'Browse upcoming events or post activities for other students.',
+  },
+  {
+    icon: UserRound,
+    title: 'Student profile',
+    text: 'Personalize your profile, dashboard title, accent color and widgets.',
   },
 ]
 
@@ -132,7 +133,7 @@ function Hero() {
         <motion.div className="hero-copy" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.75 }}>
           <div className="eyebrow"><span className="pulse-dot" /> Built for modern campus life</div>
           <h1>Your campus.<br /><span>Your connected world.</span></h1>
-          <p className="hero-lead">One intelligent workspace for assignments, resources, collaboration and the opportunities shaping your future.</p>
+          <p className="hero-lead">Plan assignments, track submission deadlines and keep up with campus events in one focused student workspace.</p>
           <div className="hero-actions">
             <Link className="primary-button" to={user ? '/workspace' : '/register'}>{user ? 'Open your workspace' : 'Start your journey'} <ArrowRight size={18} /></Link>
             <a className="secondary-button" href="#platform">Explore platform</a>
@@ -141,7 +142,7 @@ function Hero() {
             <div className="avatar-stack" aria-hidden="true">
               <span>AK</span><span>RM</span><span>JS</span><span>+</span>
             </div>
-            <div><strong>Designed for students</strong><small>One campus. Every possibility.</small></div>
+            <div><strong>Built for student life</strong><small>Tasks, deadlines and campus events.</small></div>
           </div>
         </motion.div>
 
@@ -151,13 +152,13 @@ function Hero() {
           </Suspense>
           <motion.div className="floating-card card-top" animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
             <span className="card-icon violet"><Bell size={17} /></span>
-            <div><small>Next deadline</small><strong>Data Structures</strong></div>
-            <span className="card-time">Today</span>
+            <div><small>Task preview</small><strong>Example assignment</strong></div>
+            <span className="card-time">Due soon</span>
           </motion.div>
           <motion.div className="floating-card card-bottom" animate={{ y: [0, 8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
-            <span className="card-icon cyan"><Users size={17} /></span>
-            <div><small>Study circle</small><strong>AI Project Group</strong></div>
-            <span className="active-count">8 active</span>
+            <span className="card-icon cyan"><CalendarDays size={17} /></span>
+            <div><small>Event preview</small><strong>Design club meetup</strong></div>
+            <span className="card-time">Tomorrow</span>
           </motion.div>
         </motion.div>
       </div>
@@ -171,7 +172,7 @@ function Platform() {
       <motion.div {...fadeUp} className="section-heading centered">
         <span className="section-kicker">THE CONNECTED CAMPUS</span>
         <h2>Everything you need to move forward</h2>
-        <p>CampusSphere replaces fragmented tools with one calm, collaborative system designed around your academic life.</p>
+        <p>CampusSphere brings personal task deadlines, submission tracking and campus event posts into one student workspace.</p>
       </motion.div>
       <div className="feature-grid" id="features">
         {features.map((feature, index) => {
@@ -194,7 +195,7 @@ function HowItWorks() {
   const steps: [string, string, string][] = [
     ['01', 'Build your profile', 'Add your course, semester and interests.'],
     ['02', 'Organize your work', 'Turn deadlines and priorities into clear action.'],
-    ['03', 'Connect and grow', 'Collaborate with peers and discover opportunities.'],
+    ['03', 'Keep up with campus', 'See upcoming event posts or share details with other students.'],
   ]
   return (
     <section className="section process-section" id="how-it-works">
@@ -220,29 +221,37 @@ function Showcase() {
     <section className="section showcase-section">
       <motion.div {...fadeUp} className="showcase-panel">
         <div className="showcase-copy">
-          <span className="section-kicker">COLLABORATE IN REAL TIME</span>
-          <h2>Turn classmates into collaborators</h2>
-          <p>Create focused study circles, exchange resources and keep every conversation connected to the work that matters.</p>
+          <span className="section-kicker">TASKS + CAMPUS EVENTS</span>
+          <h2>Keep deadlines and events in view</h2>
+          <p>Add tasks with due dates and priorities, record submissions, and share upcoming campus events with other students.</p>
           <div className="showcase-list">
-            <span><CheckCircle2 size={17} /> Organized group discussions</span>
-            <span><CheckCircle2 size={17} /> Shared academic resources</span>
-            <span><CheckCircle2 size={17} /> Secure member access</span>
+            <span><CheckCircle2 size={17} /> Task deadlines and submission status</span>
+            <span><CheckCircle2 size={17} /> In-app and optional browser reminders</span>
+            <span><CheckCircle2 size={17} /> Campus events with organizer details</span>
           </div>
         </div>
-        <div className="chat-preview" aria-label="Study group preview">
-          <div className="chat-header">
-            <div><span className="group-avatar">AI</span><div><strong>AI Project Circle</strong><small>8 members · 3 online</small></div></div>
-            <Search size={17} />
+        <div className="workspace-preview" aria-label="Student workspace preview">
+          <div className="workspace-preview-header">
+            <div className="workspace-preview-heading">
+              <span className="workspace-preview-brand"><ClipboardList size={18} /></span>
+              <div><strong>Student workspace</strong><small>Tasks and campus events</small></div>
+            </div>
+            <span className="workspace-preview-badge">Example</span>
           </div>
-          <div className="chat-message">
-            <span className="mini-avatar blue">RM</span>
-            <div><strong>Rahul <small>10:24 AM</small></strong><p>I added the model comparison notes.</p></div>
+          <div className="workspace-preview-label">UPCOMING TASK</div>
+          <div className="workspace-preview-item">
+            <span className="workspace-preview-item-icon blue"><Clock3 size={16} /></span>
+            <div><strong>Data Structures assignment</strong><small>Due tomorrow · High priority</small></div>
           </div>
-          <div className="chat-message">
-            <span className="mini-avatar pink">SK</span>
-            <div><strong>Sanya <small>10:27 AM</small></strong><p>Perfect. I’ll prepare the final slides.</p></div>
+          <div className="workspace-preview-label">CAMPUS EVENT</div>
+          <div className="workspace-preview-item">
+            <span className="workspace-preview-item-icon violet"><MapPin size={16} /></span>
+            <div><strong>Design club meetup</strong><small>Tomorrow · Student center</small></div>
           </div>
-          <div className="chat-input"><span>Write a message...</span><button aria-label="Send message"><ArrowRight size={16} /></button></div>
+          <div className="workspace-preview-footer">
+            <span>Stay on top of your week</span>
+            <Link to="/workspace" aria-label="Open student workspace"><ArrowRight size={16} /></Link>
+          </div>
         </div>
       </motion.div>
     </section>
@@ -250,7 +259,11 @@ function Showcase() {
 }
 
 function Stats() {
-  const stats: [string, string, string][] = [['One', 'workspace', 'For every academic need'], ['Real-time', 'collaboration', 'With your study circles'], ['Always', 'organized', 'Across deadlines and events']]
+  const stats: [string, string, string][] = [
+    ['Tasks', 'organized', 'Priorities, deadlines and submissions'],
+    ['24-hour', 'reminders', 'Before tasks are due'],
+    ['Campus', 'events', 'Post and browse upcoming activities'],
+  ]
   return (
     <section className="section stats-section">
       <div className="stats-grid">
@@ -272,7 +285,7 @@ function Footer() {
           <div className="cta-orbit" />
           <Zap size={24} />
           <h2>Make campus feel connected</h2>
-          <p>Bring your work, community and opportunities together in one beautiful platform.</p>
+          <p>Keep personal task deadlines and campus events together in one focused student workspace.</p>
           <Link className="primary-button" to="/register">Create your account <ArrowRight size={18} /></Link>
         </motion.div>
       </section>

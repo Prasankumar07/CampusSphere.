@@ -1,6 +1,6 @@
 # CampusSphere
 
-CampusSphere is a TypeScript full-stack student productivity and collaboration mini-project built with React, Express, and MongoDB.
+CampusSphere is a TypeScript full-stack student productivity mini-project built with React, Express, and MongoDB for task tracking and campus event sharing.
 
 ## Completed phases
 
