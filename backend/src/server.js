@@ -51,6 +51,13 @@ app.use(rateLimit({
     standardHeaders: 'draft-8',
     legacyHeaders: false,
 }));
+app.get('/', (_request, response) => {
+    response.status(200).json({
+        message: 'CampusSphere API is running successfully 🚀',
+        status: 'OK',
+        service: 'CampusSphere API',
+    });
+});
 app.get(['/api/health', '/healthz'], (_request, response) => {
     response.json({
         status: mongoose.connection.readyState === 1 ? 'ok' : 'unavailable',
