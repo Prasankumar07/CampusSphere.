@@ -35,9 +35,7 @@ const defaultOrigins = process.env.NODE_ENV === 'production'
 const configuredOrigins = (process.env.FRONTEND_URL || defaultOrigins.join(','))
     .split(',')
     .map((origin) => origin.trim());
-const allowedOrigins = process.env.NODE_ENV === 'production'
-    ? [...new Set([...productionOrigins, ...configuredOrigins])]
-    : configuredOrigins;
+const allowedOrigins = [...new Set([...productionOrigins, ...configuredOrigins])];
 const io = new SocketServer(server, {
     cors: {
         origin: allowedOrigins,
