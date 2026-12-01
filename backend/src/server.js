@@ -10,6 +10,7 @@ import mongoose from 'mongoose';
 import { Server as SocketServer } from 'socket.io';
 import authRoutes from './routes/authRoutes.js';
 import studentWorkspaceRoutes from './routes/studentWorkspaceRoutes.js';
+import { proxyFrontend } from './middleware/frontendProxy.js';
 import 'dotenv/config';
 function requireEnvironmentVariable(name, message) {
     const value = process.env[name];
@@ -24,9 +25,19 @@ if (jwtSecret.length < 32) {
 }
 const app = express();
 const server = http.createServer(app);
-const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:5173,http://127.0.0.1:5173')
+const productionOrigins = [
+    'https://campussphere-live.vercel.app',
+    'https://campussphere-6jhc.onrender.com',
+];
+const defaultOrigins = process.env.NODE_ENV === 'production'
+    ? productionOrigins
+    : ['http://localhost:5173', 'http://127.0.0.1:5173'];
+const configuredOrigins = (process.env.FRONTEND_URL || defaultOrigins.join(','))
     .split(',')
     .map((origin) => origin.trim());
+const allowedOrigins = process.env.NODE_ENV === 'production'
+    ? [...new Set([...productionOrigins, ...configuredOrigins])]
+    : configuredOrigins;
 const io = new SocketServer(server, {
     cors: {
         origin: allowedOrigins,
@@ -51,9 +62,6 @@ app.use(rateLimit({
     standardHeaders: 'draft-8',
     legacyHeaders: false,
 }));
-app.get('/', (_request, response) => {
-    response.redirect(302, 'https://campussphere-live.vercel.app/');
-});
 app.get(['/api/health', '/healthz'], (_request, response) => {
     response.json({
         status: mongoose.connection.readyState === 1 ? 'ok' : 'unavailable',
@@ -70,6 +78,7 @@ app.use('/uploads', express.static(path.join(path.dirname(fileURLToPath(import.m
 app.use('/api', (_request, response) => {
     response.status(404).json({ success: false, message: 'API route not found' });
 });
+app.use(proxyFrontend);
 const errorHandler = (error, _request, response, _next) => {
     console.error(error);
     const status = typeof error === 'object'
