@@ -52,11 +52,7 @@ app.use(rateLimit({
     legacyHeaders: false,
 }));
 app.get('/', (_request, response) => {
-    response.status(200).json({
-        message: 'CampusSphere API is running successfully 🚀',
-        status: 'OK',
-        service: 'CampusSphere API',
-    });
+    response.redirect(302, 'https://campussphere-live.vercel.app/');
 });
 app.get(['/api/health', '/healthz'], (_request, response) => {
     response.json({
